@@ -26,10 +26,28 @@ You can choose to run the demos locally, which requires that you install the req
 
 Ensure you have these installed on your machine:
 
-- [.NET 9](https://dotnet.microsoft.com/download/dotnet/9.0)
-- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) v1.19.1 or higher, with Dapr runtime 1.19.2.
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - [VSCode](https://code.visualstudio.com/) - Although other IDEs can be used to view the code, some VSCode specific extensions are used (such as [DemoTime](https://marketplace.visualstudio.com/items?itemName=eliostruyf.vscode-demo-time)) to help guide you through the codebase.
+
+If you already initialized an older Dapr version (for example 1.16 from an earlier demo), remove it first:
+
+```bash
+dapr uninstall
+```
+
+Initialize Dapr with the runtime version these demos are tested with (Docker needs to be running):
+
+```bash
+dapr init --runtime-version 1.19.2
+```
+
+Check the versions. The output should show `Runtime version: 1.19.2`:
+
+```bash
+dapr --version
+```
 
 ### 1b - Run with the devcontainer
 
@@ -39,7 +57,7 @@ Ensure you have these installed on your machine:
 - [VSCode](https://code.visualstudio.com/) - Although other IDEs can be used to view the code, some VSCode specific extensions are used (such as [Demo Time](https://marketplace.visualstudio.com/items?itemName=eliostruyf.vscode-demo-time)) to help guide you through the codebase.
 - [Dev Containers Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) to run the devcontainer in VS Code.
 
-The devcontainer configuration is using a .NET 9 image and includes the Dapr CLI and the required VS Code extensions.
+The devcontainer configuration is using a .NET 10 image and includes the Dapr CLI and the required VS Code extensions. It runs `dapr init --runtime-version 1.19.2` when the container is created.
 
 ### 2 - Clone the repo
 

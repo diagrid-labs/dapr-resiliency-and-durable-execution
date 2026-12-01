@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directories:
+      - "/ResiliencyDemo/ProfileService"
+      - "/ResiliencyDemo/ProfileService.Tests"
+      - "/ResiliencyDemo/ValidationService"
+      - "/WorkflowDemo/ShippingApp"
+      - "/WorkflowDemo/WorkflowApp"
+      - "/WorkflowDemo/WorkflowApp.Tests"
+    schedule:
+      interval: weekly
+    groups:
+      dapr:
+        patterns:
+          - "Dapr.*"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker
+    directories:
+      - "/WorkflowDemo/ShippingApp"
+      - "/WorkflowDemo/WorkflowApp"
+    schedule:
+      interval: weekly

@@ -6,14 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<HttpClient>(DaprClient.CreateInvokeHttpClient(appId: "shipping-app"));
 builder.Services.AddDaprClient();
 
-builder.Services.AddDaprWorkflow(options =>{
-    options.RegisterWorkflow<ValidateOrderWorkflow>();
-    options.RegisterActivity<UpdateInventory>();
-    options.RegisterActivity<UndoUpdateInventory>();
-    options.RegisterActivity<GetShippingCost>();
-    options.RegisterActivity<GetShippingProviders>();
-    options.RegisterActivity<RegisterShipment>();
-});
+builder.Services.AddDaprWorkflow(_ => { });
 var app = builder.Build();
 
 app.MapPost("/validateOrder", async (

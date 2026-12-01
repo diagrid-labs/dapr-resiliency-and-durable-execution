@@ -398,3 +398,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Shared CI helper scripts checked out by the smoke jobs
+.ci-shared/

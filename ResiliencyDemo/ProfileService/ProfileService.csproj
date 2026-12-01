@@ -10,4 +10,8 @@
     <PackageReference Include="Dapr.AspNetCore" Version="1.16.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="ProfileService.Tests" />
+  </ItemGroup>
+
 </Project>

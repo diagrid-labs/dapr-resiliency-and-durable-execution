@@ -1,5 +1,3 @@
-dapr uninstall
-dapr init
 dotnet build ResiliencyDemo/ValidationService/ValidationService.csproj
 dotnet build ResiliencyDemo/ProfileService/ProfileService.csproj
 dotnet build WorkflowDemo/ShippingApp/ShippingApp.csproj

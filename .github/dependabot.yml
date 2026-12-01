@@ -14,6 +14,10 @@ updates:
       dapr:
         patterns:
           - "Dapr.*"
+    ignore:
+      # Microsoft.AspNetCore.Mvc.Testing follows the target framework (net10.0). 11.x needs net11.0.
+      - dependency-name: "Microsoft.AspNetCore.Mvc.Testing"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
@@ -26,3 +30,7 @@ updates:
       - "/WorkflowDemo/WorkflowApp"
     schedule:
       interval: weekly
+    ignore:
+      # CI doesn't build the images and the repo stays on .NET 10, so don't offer the 11.0 aspnet/sdk images.
+      - dependency-name: "mcr.microsoft.com/dotnet/*"
+        update-types: ["version-update:semver-major"]

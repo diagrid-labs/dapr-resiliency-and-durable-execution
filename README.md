@@ -14,6 +14,7 @@ This repo contains Dapr applications to demonstrate Dapr resiliency policies and
 - [Prequisites](#1---prerequisites)
 - [Run the Durable Execution & Workflow demo with Demo Time](#3---run-the-durable-execution--workflow-demo-with-demo-time)
 - [Run the Resiliency demo with Demo Time](#4---run-the-resiliency-demo-with-demo-time)
+- [Inspect the apps with the Dapr Dev Dashboard](#inspect-the-apps-with-the-dapr-dev-dashboard)
 - [Dapr Reliability Advisor in Conductor Free](#5---dapr-reliability-advisor-in-conductor-free)
 - [Dapr Workflow Composer](#6---dapr-workflow-composer)
 - [Resources](#7---resources)
@@ -95,6 +96,41 @@ graph LR
 Using the Demo Time panel in the VSCode explorer, start the *4 - Dapr Resiliency* demo:
 
 ![Demo Time](./images/demo-time.png)
+
+## Inspect the apps with the Dapr Dev Dashboard
+
+The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is a local dev tool that shows the Dapr apps running on your machine. Look at the `validation` and `profile` apps and their resiliency policies in the Resiliency demo, and the `workflow-app` and `shipping-app` with the workflow instance and its activities in the Workflow demo.
+
+Install it on macOS or Linux:
+
+```sh
+curl -sSL https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.sh | sh
+```
+
+Or on Windows (PowerShell):
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.ps1 | iex
+```
+
+Start it while the demo is running:
+
+```sh
+diagrid-dev-dashboard
+```
+
+It opens your browser at `http://localhost:9090`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/resiliency-dark.png">
+  <img alt="Dapr Dev Dashboard: resiliency" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/resiliency-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-dark.png">
+  <img alt="Dapr Dev Dashboard: workflow detail" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-light.png">
+</picture>
+
 
 ## 5 - Dapr Reliability Advisor in Conductor Free
 
